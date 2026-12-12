@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー｜にゃんこえ日記</title>
+<meta name="description" content="Androidアプリ「にゃんこえ日記」のプライバシーポリシーです。鳴き声と記録は端末内で扱い、広告配信に伴う情報の取り扱いを定めています。">
+<meta name="robots" content="index,follow">
+<!--
+  にゃんこえ日記 プライバシーポリシー（下書き / 2026-12-12）
+  事実確認の根拠（リポジトリ rodeoking06-max/nyankoe-diary）:
+    - AndroidManifest.xml: RECORD_AUDIO / INTERNET / ACCESS_NETWORK_STATE、uses-feature microphone
+    - audio/AudioRecorder.kt: AudioRecord(16kHz) で録音しメモリ上で解析。送信処理なし
+    - data/Repositories.kt: 「録音を保存する」設定がONのときだけ filesDir/recordings/*.wav に保存
+    - data/CatPhotoStore.kt: ActivityResultContracts.PickVisualMedia で選んだ写真のみ
+      filesDir/cat_photos/{uuid}.jpg に長辺1024pxで保存（READ_MEDIA_IMAGES 等は要求しない）
+    - ads/AdController.kt, ads/AdViews.kt: Google AdMob（バナー=結果/記録/ずかん、リワードは任意）と
+      User Messaging Platform による同意管理。インターネット権限は広告の読み込みのみに使用
+    - アプリ独自のサーバー・アカウント登録・解析SDK（Firebase 等）はなし
+    - res/xml/backup_rules.xml, data_extraction_rules.xml: allowBackup=true、
+      クラウドバックアップからは recordings/ のみ除外、機種変更の直接転送はすべて引き継ぐ
+  未確定（公開前に必ず差し替える）:
+    - なし（お問い合わせ先は rodeoking06@gmail.com で確定 / 2026-12-12）
+    - 公開URL: 公開用リポジトリ nyankoe-diary-site の GitHub Pages を想定
+      （https://rodeoking06-max.github.io/nyankoe-diary-site/ ）
+  Play Console の「データセーフティ」申告と文言を一致させること（末尾のコメント参照）。
+-->
+<style>
+  :root{
+    --bg:#fbf7ef; --card:#fffdf9; --ink:#3a3330; --muted:#7b7168;
+    --line:#e8dfd2; --accent:#d1746b; --accent-soft:#f6e3de; --paw:#c99a6b;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.85; font-size:16px;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:32px 20px 72px}
+  header.hero{
+    background:linear-gradient(160deg,#fdf1e6 0%,#f9efe4 45%,#f6e6e1 100%);
+    border:1px solid var(--line); border-radius:24px; padding:28px 24px; margin-bottom:28px;
+  }
+  .app-name{display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; color:var(--accent); letter-spacing:.04em}
+  .app-name .paw{font-size:18px}
+  h1{font-size:26px; line-height:1.4; margin:10px 0 8px; letter-spacing:.02em}
+  .lead{margin:0; color:var(--muted); font-size:14px}
+  .dates{margin-top:16px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px}
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 22px; margin-bottom:28px;
+  }
+  nav.toc h2{font-size:14px; margin:0 0 10px; color:var(--muted); letter-spacing:.06em; font-weight:600}
+  nav.toc ol{margin:0; padding-left:1.2em; font-size:14px}
+  nav.toc li{margin:2px 0}
+  nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent}
+  nav.toc a:hover{border-bottom-color:var(--accent)}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:22px 24px; margin-bottom:18px;
+  }
+  section h2{
+    font-size:18px; margin:0 0 12px; padding-bottom:10px; border-bottom:1px dashed var(--line);
+    letter-spacing:.01em;
+  }
+  section h2 .num{
+    display:inline-block; min-width:1.7em; color:var(--accent); font-size:14px; font-weight:700;
+  }
+  section h3{font-size:15px; margin:20px 0 6px; color:#5a4f47}
+  p{margin:.6em 0}
+  ul,ol{margin:.6em 0; padding-left:1.3em}
+  li{margin:.35em 0}
+  strong{font-weight:700}
+  .box{
+    background:var(--accent-soft); border-radius:14px; padding:14px 16px; margin:14px 0; font-size:14.5px;
+  }
+  .box p{margin:.3em 0}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:12px 0}
+  th,td{border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top}
+  th{color:var(--muted); font-weight:600; width:34%; white-space:nowrap}
+  a{color:var(--accent)}
+  code{background:#f3ece2; border-radius:5px; padding:1px 6px; font-size:.9em}
+  .muted{color:var(--muted); font-size:13.5px}
+  .todo{background:#fff4d6; border:1px dashed #e0b95c; border-radius:10px; padding:10px 14px; font-size:13.5px}
+  footer{margin-top:32px; text-align:center; color:var(--muted); font-size:13px}
+  @media (max-width:480px){
+    .wrap{padding:20px 14px 56px}
+    h1{font-size:22px}
+    section{padding:18px 16px; border-radius:16px}
+    table,th,td{font-size:13px}
+    th{width:40%}
+  }
+  @media print{
+    body{background:#fff}
+    section,nav.toc,header.hero{border-color:#ddd; box-shadow:none}
+    nav.toc{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="app-name"><span class="paw">🐾</span> にゃんこえ日記</div>
+    <h1>プライバシーポリシー</h1>
+    <p class="lead">「にゃんこえ日記」（以下「本アプリ」）は、猫の鳴き声を端末内で解析して気持ちを推測し、うちの子ごとに記録するAndroidアプリです。本アプリにおける利用者情報の取り扱いを、次のとおり定めます。</p>
+    <div class="dates">
+      <span>制定日：2026年12月12日</span>
+      <span>最終改定日：2026年12月12日</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#operator">運営者</a></li>
+      <li><a href="#local">本アプリが端末内で扱う情報</a></li>
+      <li><a href="#mic">マイク（録音）について</a></li>
+      <li><a href="#photo">写真について</a></li>
+      <li><a href="#network">外部に送信される情報（広告）</a></li>
+      <li><a href="#backup">端末のバックアップについて</a></li>
+      <li><a href="#share">共有機能について</a></li>
+      <li><a href="#retention">保存期間と削除</a></li>
+      <li><a href="#thirdparty">第三者提供</a></li>
+      <li><a href="#choices">広告に関する選択肢</a></li>
+      <li><a href="#children">お子さまの利用について</a></li>
+      <li><a href="#disclaimer">推測結果についての注意</a></li>
+      <li><a href="#changes">本ポリシーの変更</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+      <li><a href="#licenses">使用している素材・ライブラリ</a></li>
+    </ol>
+  </nav>
+
+  <section id="operator">
+    <h2><span class="num">1.</span>運営者</h2>
+    <p>本アプリは個人開発者 <strong>アシマ</strong> が開発・提供しています。</p>
+    <p>本アプリは、利用者アカウントの登録を必要とせず、本アプリ独自のサーバーを持ちません。鳴き声の解析、記録の保存、うちの子のプロフィール管理は、すべて利用者の端末内で完結します。</p>
+  </section>
+
+  <section id="local">
+    <h2><span class="num">2.</span>本アプリが端末内で扱う情報</h2>
+    <p>本アプリは、次の情報を<strong>利用者の端末内にのみ</strong>保存します。これらの情報が本アプリの運営者に送信されることはありません。</p>
+    <table>
+      <tr><th>うちの子のプロフィール</th><td>名前、毛色、耳の形、目の色、アクセサリー、体型、しっぽ、靴下（手足の白）の有無、誕生日（年）、写真</td></tr>
+      <tr><th>鳴き声の記録</th><td>記録した日時、推測した気持ち（メイン・サブ）、確信度、鳴き声の種類、長さ、声の高さや抑揚などの特徴量、判断の根拠、ひとことメモ、「あたり／ちがうかも」のフィードバック</td></tr>
+      <tr><th>録音データ</th><td>「録音を保存する」がオンのとき、鳴き声の区間だけをWAVファイルとして保存（オフのときは保存しません）</td></tr>
+      <tr><th>設定</th><td>テーマ（端末の設定／ライト／ダーク）、選択中の猫、録音を保存するか、広告の特別フレームの期限、広告非表示の状態</td></tr>
+      <tr><th>うちの子の写真</th><td>利用者が選んだ写真のコピー（長辺1024pxに縮小したJPEG）</td></tr>
+    </table>
+    <p class="muted">保存先は、端末内のアプリ専用領域（データベース、設定ファイル、アプリ専用フォルダ）です。ほかのアプリから読み取られることはありません。</p>
+  </section>
+
+  <section id="mic">
+    <h2><span class="num">3.</span>マイク（録音）について</h2>
+    <p>本アプリは、猫の鳴き声の高さ・長さ・抑揚を調べるためにマイクを使用します（Androidの権限：<code>RECORD_AUDIO</code>）。</p>
+    <ul>
+      <li>録音した音声の解析（鳴き声かどうかの判定、声の特徴の抽出、気持ちの推測）は、<strong>すべて端末内で処理</strong>します。音声データを外部のサーバーや第三者に送信することはありません。</li>
+      <li>録音は「聞き続ける」方式で、利用者が肉球ボタンを押してから自動で停止するまでの間だけ行います。</li>
+      <li>「録音を保存する」をオンにしている場合に限り、鳴き声の区間を端末内にWAVファイルとして保存します（記録画面から聞き直せます）。オフにすると音声は保存されません。</li>
+      <li>マイクの許可は、端末の設定からいつでも取り消せます。取り消した場合、鳴き声の解析は利用できなくなります。</li>
+    </ul>
+  </section>
+
+  <section id="photo">
+    <h2><span class="num">4.</span>写真について</h2>
+    <p>うちの子の写真を設定するときは、Androidの写真選択画面（フォトピッカー）を使います。利用者が選んだ写真だけが本アプリに渡され、端末内のアプリ専用領域にコピーして保存します。</p>
+    <ul>
+      <li>写真フォルダ全体へのアクセス権限（<code>READ_MEDIA_IMAGES</code> など）は要求しません。</li>
+      <li>選んだ写真から毛色などを推測する処理も端末内で行います。元の写真ライブラリの画像を変更・削除することはありません。</li>
+      <li>写真は外部に送信されません。</li>
+    </ul>
+  </section>
+
+  <section id="network">
+    <h2><span class="num">5.</span>外部に送信される情報（広告）</h2>
+    <p>本アプリは無料で提供するため、<strong>Google AdMob</strong>（Google LLC およびその関連会社が提供する広告配信サービス）による広告を表示します。本アプリがインターネット通信を行うのは、この広告の読み込みのためです。</p>
+    <h3>広告SDKが取得する可能性がある情報</h3>
+    <ul>
+      <li>端末の情報（機種、OSのバージョン、言語・地域、画面サイズなど）</li>
+      <li>広告識別子（広告ID）などの端末識別子、およびアプリのインストール単位の識別子</li>
+      <li>IPアドレス（おおよその位置の推定に使われることがあります）</li>
+      <li>広告の表示・クリックなどの操作情報、アプリの利用状況に関する情報、クラッシュなどの診断情報</li>
+    </ul>
+    <p>これらの情報は、広告の配信・計測・不正防止のためにGoogleが取得し、Googleのプライバシーポリシーに従って取り扱われます。運営者がこれらの情報を直接取得・保管することはありません。</p>
+    <ul>
+      <li>Google プライバシーポリシー：<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">https://policies.google.com/privacy?hl=ja</a></li>
+      <li>Google の広告におけるデータの使用：<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">https://policies.google.com/technologies/ads?hl=ja</a></li>
+    </ul>
+    <h3>広告を表示する画面</h3>
+    <p>バナー広告は「結果」「記録」「ずかん」の各画面の下部に表示します。録音画面（肉球ボタンのある画面）には、誤タップを防ぐため広告を表示しません。リワード広告は、利用者が任意で視聴した場合にだけ再生され、本アプリの中心機能を妨げることはありません。</p>
+    <div class="box">
+      <p><strong>同意について：</strong>EEA（欧州経済領域）・英国などの地域では、Googleのユーザーメッセージングプラットフォーム（UMP）を通じて、パーソナライズ広告に関する同意を求めます。同意が必要な地域では、本アプリの「せってい」画面に「広告のプライバシー設定」が表示され、同意内容をいつでも変更できます。</p>
+    </div>
+    <p class="muted">本アプリは、上記の広告SDK以外に、アクセス解析（Firebase Analytics 等）、クラッシュ解析、SNSログインなどの外部SDKを組み込んでいません。</p>
+  </section>
+
+  <section id="backup">
+    <h2><span class="num">6.</span>端末のバックアップについて</h2>
+    <p>Androidの標準機能である自動バックアップを利用している場合、本アプリの記録やプロフィール、写真などが、<strong>利用者自身のGoogleアカウントのバックアップ</strong>に含まれることがあります。これは利用者の端末設定によるもので、運営者が内容を見ることはできません。</p>
+    <ul>
+      <li>クラウドバックアップでは、容量の大きい<strong>録音ファイルは対象外</strong>としています。</li>
+      <li>機種変更の際の直接転送（端末間コピー）では、録音を含むアプリのデータが引き継がれます。</li>
+      <li>バックアップを望まない場合は、端末の「設定」→「システム」→「バックアップ」から、本アプリのバックアップをオフにしてください。</li>
+    </ul>
+  </section>
+
+  <section id="share">
+    <h2><span class="num">7.</span>共有機能について</h2>
+    <p>結果画面の「カードにしてシェア」を使うと、推測結果を1枚の画像にして、利用者が選んだアプリ（SNS、メッセージアプリなど）へ渡すことができます。</p>
+    <ul>
+      <li>この画像は端末内の一時領域に作成され、共有先のアプリに渡されるだけです。運営者のサーバーを経由しません。</li>
+      <li>共有するかどうか、どこに共有するかは、利用者がその都度選びます。共有先での取り扱いは、そのアプリのプライバシーポリシーに従います。</li>
+    </ul>
+  </section>
+
+  <section id="retention">
+    <h2><span class="num">8.</span>保存期間と削除</h2>
+    <ul>
+      <li>端末内の情報は、利用者が削除するまで、または本アプリをアンインストールするまで保存されます。</li>
+      <li>「せってい」→「すべての記録を削除」で、記録・録音・うちの子学習のデータをまとめて削除できます（うちの子のプロフィールは残ります）。</li>
+      <li>個別の記録やうちの子は、それぞれの画面から削除できます。</li>
+      <li>本アプリをアンインストールすると、端末内のアプリ専用データは削除されます（上記のバックアップに含まれている場合は、Googleアカウント側のバックアップに残ることがあります。その削除は端末のバックアップ設定から行えます）。</li>
+      <li>広告SDKが取得した情報はGoogleが保持し、同社のポリシーに従って管理されます。運営者の手元に利用者を特定できる情報は残りません。</li>
+    </ul>
+  </section>
+
+  <section id="thirdparty">
+    <h2><span class="num">9.</span>第三者提供</h2>
+    <p>運営者は、利用者の情報を第三者に販売・提供しません。ただし、次の場合はこの限りではありません。</p>
+    <ul>
+      <li>広告の配信に伴い、上記5.のとおり広告配信事業者（Google）に情報が送信される場合</li>
+      <li>法令に基づく開示を求められた場合、または利用者や第三者の権利・安全を守るために必要な場合</li>
+    </ul>
+  </section>
+
+  <section id="choices">
+    <h2><span class="num">10.</span>広告に関する選択肢</h2>
+    <ul>
+      <li><strong>同意の変更：</strong>「せってい」→「広告のプライバシー設定」（同意が必要な地域でのみ表示）から、パーソナライズ広告の同意をやり直せます。</li>
+      <li><strong>端末の広告ID：</strong>Androidの「設定」→「プライバシー」→「広告」から、広告IDのリセットや、パーソナライズ広告のオプトアウトができます。</li>
+      <li><strong>広告を表示しない：</strong>現時点で本アプリは広告非表示の課金を提供していません（将来提供する場合は、本ポリシーとアプリ内の表示を更新します）。</li>
+    </ul>
+  </section>
+
+  <section id="children">
+    <h2><span class="num">11.</span>お子さまの利用について</h2>
+    <p>本アプリは13歳未満の子どもを主な対象としておらず、子どもから個人情報を意図的に収集することはありません。13歳未満の方が利用する場合は、保護者の同意のもとでご利用ください。</p>
+  </section>
+
+  <section id="disclaimer">
+    <h2><span class="num">12.</span>推測結果についての注意</h2>
+    <p>本アプリが表示する「きもち」は、鳴き声の高さ・長さ・抑揚などの特徴から推測した目安であり、猫の気持ちを正確に翻訳するものではありません。健康や行動に関する判断は、獣医師などの専門家にご相談ください。</p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="num">13.</span>本ポリシーの変更</h2>
+    <p>アプリの機能追加（新しい外部サービスの利用など）に伴い、本ポリシーを変更することがあります。重要な変更を行う場合は、本ページに改定日と内容を記載し、必要に応じてアプリ内でお知らせします。</p>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">14.</span>お問い合わせ</h2>
+    <p>本アプリおよび本ポリシーに関するお問い合わせは、下記までお願いします。</p>
+    <p>提供者：アシマ<br>
+    メール：<a href="mailto:rodeoking06@gmail.com">rodeoking06@gmail.com</a></p>
+  </section>
+
+  <section id="licenses">
+    <h2><span class="num">15.</span>使用している素材・ライブラリ</h2>
+    <ul>
+      <li>猫の声の判定モデル：YAMNet（Apache License 2.0）</li>
+      <li>音声分類：MediaPipe Audio Classifier / TensorFlow Lite（Apache License 2.0）</li>
+      <li>UIフォント：Zen Maru Gothic（SIL Open Font License 1.1）</li>
+      <li>アプリ内の「ライセンス」画面に、上記を含むライブラリのライセンス表示があります。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>にゃんこえ日記 ／ プライバシーポリシー</p>
+  </footer>
+
+</div>
+</body>
+</html>
+<!--
+  Play Console「データセーフティ」記入用メモ（申告と本文を一致させる）
+    ・収集: されない（運営者のサーバーへ送らない）／広告SDKによる取得は「共有」に該当
+    ・共有: 端末識別子・アプリの利用状況 → Google AdMob（広告）。暗号化された通信（HTTPS）で送信される
+    ・削除リクエスト: アプリ内で削除可能（すべての記録を削除／アンインストール）
+    ・データの種類: 音声（端末内のみ・共有なし）、写真（端末内のみ・共有なし）、アプリの利用状況（広告SDK経由で共有あり）
+    ・広告ID の使用: あり（パーソナライズ広告・計測）
+-->
