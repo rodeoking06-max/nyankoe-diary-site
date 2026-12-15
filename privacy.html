@@ -6,6 +6,8 @@
 <title>プライバシーポリシー｜にゃんこえ日記</title>
 <meta name="description" content="Androidアプリ「にゃんこえ日記」のプライバシーポリシーです。鳴き声と記録は端末内で扱い、広告配信に伴う情報の取り扱いを定めています。">
 <meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="ja" href="./privacy.html">
+<link rel="alternate" hreflang="en" href="./privacy-en.html">
 <!--
   にゃんこえ日記 プライバシーポリシー（下書き / 2026-12-12）
   事実確認の根拠（リポジトリ rodeoking06-max/nyankoe-diary）:
@@ -38,6 +40,9 @@
     line-height:1.85; font-size:16px;
   }
   .wrap{max-width:760px; margin:0 auto; padding:32px 20px 72px}
+  .lang{display:flex; justify-content:flex-end; gap:8px; font-size:13px; margin-bottom:10px}
+  .lang a{color:var(--muted); text-decoration:none; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px}
+  .lang a.current{color:#fff; background:var(--accent); border-color:var(--accent); font-weight:600}
   header.hero{
     background:linear-gradient(160deg,#fdf1e6 0%,#f9efe4 45%,#f6e6e1 100%);
     border:1px solid var(--line); border-radius:24px; padding:28px 24px; margin-bottom:28px;
@@ -93,12 +98,17 @@
   @media print{
     body{background:#fff}
     section,nav.toc,header.hero{border-color:#ddd; box-shadow:none}
-    nav.toc{display:none}
+    nav.toc,.lang{display:none}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <div class="lang">
+    <a href="./privacy.html" class="current" hreflang="ja">日本語</a>
+    <a href="./privacy-en.html" hreflang="en" lang="en">English</a>
+  </div>
 
   <header class="hero">
     <div class="app-name"><span class="paw">🐾</span> にゃんこえ日記</div>
@@ -276,6 +286,7 @@
 
   <footer>
     <p>にゃんこえ日記 ／ プライバシーポリシー</p>
+    <p><a href="./privacy-en.html" lang="en">English version</a> ／ <a href="./">トップ</a></p>
   </footer>
 
 </div>

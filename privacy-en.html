@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy｜Nyankoe</title>
+<meta name="description" content="Privacy Policy for the Android app “Nyankoe – Cat Meow Diary”. Meows and records stay on your device; this policy explains how advertising data is handled.">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="ja" href="./privacy.html">
+<link rel="alternate" hreflang="en" href="./privacy-en.html">
+<!--
+  Nyankoe (にゃんこえ日記) Privacy Policy — English version
+  Creates the English page from the Japanese original (privacy.html), 2026-12-15.
+  Content matches privacy.html section by section. Only difference:
+  "eye color" is not listed among the profile items, because the app no longer has
+  an eye-color setting (removed in v8, 2026-12-12), and the Japanese page's item list
+  still mentions it.
+-->
+<style>
+  :root{
+    --bg:#fbf7ef; --card:#fffdf9; --ink:#3a3330; --muted:#7b7168;
+    --line:#e8dfd2; --accent:#d1746b; --accent-soft:#f6e3de; --paw:#c99a6b;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;
+    line-height:1.85; font-size:16px;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:32px 20px 72px}
+  .lang{display:flex; justify-content:flex-end; gap:8px; font-size:13px; margin-bottom:10px}
+  .lang a{color:var(--muted); text-decoration:none; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px}
+  .lang a.current{color:#fff; background:var(--accent); border-color:var(--accent); font-weight:600}
+  header.hero{
+    background:linear-gradient(160deg,#fdf1e6 0%,#f9efe4 45%,#f6e6e1 100%);
+    border:1px solid var(--line); border-radius:24px; padding:28px 24px; margin-bottom:28px;
+  }
+  .app-name{display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; color:var(--accent); letter-spacing:.04em}
+  .app-name .paw{font-size:18px}
+  h1{font-size:26px; line-height:1.4; margin:10px 0 8px; letter-spacing:.02em}
+  .lead{margin:0; color:var(--muted); font-size:14px}
+  .dates{margin-top:16px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px}
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 22px; margin-bottom:28px;
+  }
+  nav.toc h2{font-size:14px; margin:0 0 10px; color:var(--muted); letter-spacing:.06em; font-weight:600}
+  nav.toc ol{margin:0; padding-left:1.2em; font-size:14px}
+  nav.toc li{margin:2px 0}
+  nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent}
+  nav.toc a:hover{border-bottom-color:var(--accent)}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:22px 24px; margin-bottom:18px;
+  }
+  section h2{
+    font-size:18px; margin:0 0 12px; padding-bottom:10px; border-bottom:1px dashed var(--line);
+    letter-spacing:.01em;
+  }
+  section h2 .num{
+    display:inline-block; min-width:1.7em; color:var(--accent); font-size:14px; font-weight:700;
+  }
+  section h3{font-size:15px; margin:20px 0 6px; color:#5a4f47}
+  p{margin:.6em 0}
+  ul,ol{margin:.6em 0; padding-left:1.3em}
+  li{margin:.35em 0}
+  strong{font-weight:700}
+  .box{
+    background:var(--accent-soft); border-radius:14px; padding:14px 16px; margin:14px 0; font-size:14.5px;
+  }
+  .box p{margin:.3em 0}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:12px 0}
+  th,td{border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top}
+  th{color:var(--muted); font-weight:600; width:34%}
+  a{color:var(--accent)}
+  code{background:#f3ece2; border-radius:5px; padding:1px 6px; font-size:.9em}
+  .muted{color:var(--muted); font-size:13.5px}
+  footer{margin-top:32px; text-align:center; color:var(--muted); font-size:13px}
+  @media (max-width:480px){
+    .wrap{padding:20px 14px 56px}
+    h1{font-size:22px}
+    section{padding:18px 16px; border-radius:16px}
+    table,th,td{font-size:13px}
+    th{width:40%}
+  }
+  @media print{
+    body{background:#fff}
+    section,nav.toc,header.hero{border-color:#ddd; box-shadow:none}
+    nav.toc,.lang{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="lang">
+    <a href="./privacy.html" hreflang="ja" lang="ja">日本語</a>
+    <a href="./privacy-en.html" class="current" hreflang="en">English</a>
+  </div>
+
+  <header class="hero">
+    <div class="app-name"><span class="paw">🐾</span> Nyankoe – Cat Meow Diary</div>
+    <h1>Privacy Policy</h1>
+    <p class="lead">“Nyankoe” (the “App”) is an Android app that analyses your cat’s meow on the device to guess how they are feeling, and keeps a diary for each of your cats. This policy explains how information is handled in the App.</p>
+    <div class="dates">
+      <span>Effective: December 12, 2026</span>
+      <span>Last updated: December 12, 2026</span>
+      <span>English version published: December 15, 2026</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#operator">Operator</a></li>
+      <li><a href="#local">Information the App handles on your device</a></li>
+      <li><a href="#mic">About the microphone (recording)</a></li>
+      <li><a href="#photo">About photos</a></li>
+      <li><a href="#network">Information sent off the device (advertising)</a></li>
+      <li><a href="#backup">Device backups</a></li>
+      <li><a href="#share">The sharing feature</a></li>
+      <li><a href="#retention">Retention and deletion</a></li>
+      <li><a href="#thirdparty">Third parties</a></li>
+      <li><a href="#choices">Your advertising choices</a></li>
+      <li><a href="#children">Use by children</a></li>
+      <li><a href="#disclaimer">About the mood results</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#licenses">Assets and libraries used</a></li>
+    </ol>
+  </nav>
+
+  <section id="operator">
+    <h2><span class="num">1.</span>Operator</h2>
+    <p>The App is developed and provided by the individual developer <strong>Asima</strong> (アシマ).</p>
+    <p>The App does not require an account and has no server of its own. Meow analysis, saving your records, and managing your cats’ profiles all happen entirely on your device.</p>
+  </section>
+
+  <section id="local">
+    <h2><span class="num">2.</span>Information the App handles on your device</h2>
+    <p>The App stores the following information <strong>only on your device</strong>. None of it is sent to the operator.</p>
+    <table>
+      <tr><th>Cat profiles</th><td>Name, coat colour, ear shape, accessories, build, tail, socks (white paws), birth year, photo</td></tr>
+      <tr><th>Meow records</th><td>Date and time, the guessed mood (main and secondary), confidence, type of meow, length, features such as pitch and intonation, the reason for the guess, a short note, and “that’s right / not quite” feedback</td></tr>
+      <tr><th>Audio recordings</th><td>When “Save recordings” is on, only the meow part is saved as a WAV file (nothing is saved while it is off)</td></tr>
+      <tr><th>Settings</th><td>Theme (match device / light / dark), selected cat, whether to save recordings, the expiry of a special ad frame, and whether ads are hidden</td></tr>
+      <tr><th>Cat photos</th><td>A copy of the photo you chose (a JPEG scaled down to 1024 px on the long edge)</td></tr>
+    </table>
+    <p class="muted">Everything is kept in the App’s private area on your device (database, settings file, app-only folder). Other apps cannot read it.</p>
+  </section>
+
+  <section id="mic">
+    <h2><span class="num">3.</span>About the microphone (recording)</h2>
+    <p>The App uses the microphone to examine the pitch, length and intonation of your cat’s meow (Android permission: <code>RECORD_AUDIO</code>).</p>
+    <ul>
+      <li>Analysis of the recorded audio (deciding whether it is a meow, extracting voice features, guessing the mood) is <strong>all done on your device</strong>. Audio is never sent to an external server or to any third party.</li>
+      <li>The App listens continuously, only from the moment you tap the paw button until it stops automatically.</li>
+      <li>Only when “Save recordings” is on, the meow part is saved on your device as a WAV file (you can listen to it again from the Diary screen). With it off, no audio is saved.</li>
+      <li>You can withdraw microphone permission at any time in your device settings. Without it, meow analysis cannot be used.</li>
+    </ul>
+  </section>
+
+  <section id="photo">
+    <h2><span class="num">4.</span>About photos</h2>
+    <p>To set a photo of one of your cats, the App uses Android’s photo picker. Only the photo you choose is passed to the App and copied into its private area on the device.</p>
+    <ul>
+      <li>The App does not ask for access to your whole photo library (such as <code>READ_MEDIA_IMAGES</code>).</li>
+      <li>Working out the coat colour, and similar steps, from the photo you chose is also done on your device. Photos in your library are never changed or deleted.</li>
+      <li>Photos are never sent off the device.</li>
+    </ul>
+  </section>
+
+  <section id="network">
+    <h2><span class="num">5.</span>Information sent off the device (advertising)</h2>
+    <p>The App is free, so it shows ads through <strong>Google AdMob</strong> (an advertising service provided by Google LLC and its affiliates). Loading these ads is the only reason the App uses the internet.</p>
+    <h3>Information the ads SDK may collect</h3>
+    <ul>
+      <li>Device information (model, OS version, language and region, screen size, and similar)</li>
+      <li>Device identifiers such as the advertising ID, and identifiers relating to your installation of the App</li>
+      <li>IP address (which may be used to estimate an approximate location)</li>
+      <li>Ad interactions such as impressions and clicks, information about how the App is used, and diagnostic information such as crashes</li>
+    </ul>
+    <p>Google collects this information to deliver and measure ads and to prevent fraud, and handles it in line with Google’s own privacy policy. The operator does not receive or store this information directly.</p>
+    <ul>
+      <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+      <li>How Google uses data in advertising: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">https://policies.google.com/technologies/ads</a></li>
+    </ul>
+    <h3>Where ads appear</h3>
+    <p>Banner ads appear at the bottom of the Result, Diary and Guide screens. They are not shown on the listening screen (the one with the paw button), to avoid accidental taps. Rewarded ads play only when you choose to watch one, and never get in the way of the App’s main features.</p>
+    <div class="box">
+      <p><strong>Consent:</strong> In regions such as the EEA (European Economic Area) and the UK, the App asks for your consent to personalised advertising through Google’s User Messaging Platform (UMP). Where consent is required, “Ad privacy settings” appears in the App’s Settings screen, and you can change your choice at any time.</p>
+    </div>
+    <p class="muted">Apart from the ads SDK above, the App includes no external SDKs for analytics (Firebase Analytics and the like), crash reporting, or social login.</p>
+  </section>
+
+  <section id="backup">
+    <h2><span class="num">6.</span>Device backups</h2>
+    <p>If you use Android’s automatic backup, the App’s records, profiles and photos may be included in <strong>the backup of your own Google Account</strong>. This depends on your device settings, and the operator cannot see the contents.</p>
+    <ul>
+      <li>In cloud backups, the large <strong>audio recordings are excluded</strong>.</li>
+      <li>When you move to a new phone by direct transfer (device-to-device copy), the App’s data, including recordings, is carried over.</li>
+      <li>If you would rather not have a backup, turn off backup for the App in Settings → System → Backup on your device.</li>
+    </ul>
+  </section>
+
+  <section id="share">
+    <h2><span class="num">7.</span>The sharing feature</h2>
+    <p>“Share as a card” on the Result screen turns the guessed mood into a single image and hands it to an app you choose (a social network, a messaging app, and so on).</p>
+    <ul>
+      <li>The image is created in a temporary area on your device and passed only to the app you chose. It never goes through the operator’s server.</li>
+      <li>Whether to share, and where, is your choice every time. Once shared, the information is handled under that app’s privacy policy.</li>
+    </ul>
+  </section>
+
+  <section id="retention">
+    <h2><span class="num">8.</span>Retention and deletion</h2>
+    <ul>
+      <li>Information on your device is kept until you delete it or uninstall the App.</li>
+      <li>Settings → “Delete all records” removes records, recordings and learning data together (your cats’ profiles stay).</li>
+      <li>Individual records and cats can be deleted from their own screens.</li>
+      <li>Uninstalling the App deletes its private data on the device (if it was included in the backup described above, it may remain in your Google Account backup; you can delete that from your device’s backup settings).</li>
+      <li>Information collected by the ads SDK is held by Google and managed under Google’s policies. Nothing that identifies you remains with the operator.</li>
+    </ul>
+  </section>
+
+  <section id="thirdparty">
+    <h2><span class="num">9.</span>Third parties</h2>
+    <p>The operator does not sell or provide your information to third parties, except in the following cases.</p>
+    <ul>
+      <li>When information is sent to the advertising provider (Google) for ad delivery, as described in section 5</li>
+      <li>When disclosure is required by law, or when it is necessary to protect the rights or safety of you or a third party</li>
+    </ul>
+  </section>
+
+  <section id="choices">
+    <h2><span class="num">10.</span>Your advertising choices</h2>
+    <ul>
+      <li><strong>Changing consent:</strong> Settings → “Ad privacy settings” (shown only where consent is required) lets you review your consent to personalised advertising.</li>
+      <li><strong>Your device’s advertising ID:</strong> Android Settings → Privacy → Ads lets you reset the advertising ID or opt out of personalised advertising.</li>
+      <li><strong>Hiding ads:</strong> The App does not currently offer a paid ad-free option (if one is added, this policy and the in-app display will be updated).</li>
+    </ul>
+  </section>
+
+  <section id="children">
+    <h2><span class="num">11.</span>Use by children</h2>
+    <p>The App is not primarily aimed at children under 13, and does not intentionally collect personal information from children. If a child under 13 uses the App, please do so with a parent or guardian’s consent.</p>
+  </section>
+
+  <section id="disclaimer">
+    <h2><span class="num">12.</span>About the mood results</h2>
+    <p>The “mood” the App shows is a guess based on features such as the pitch, length and intonation of the meow; it does not translate what your cat is feeling exactly. For anything about health or behaviour, please consult a veterinarian or another specialist.</p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="num">13.</span>Changes to this policy</h2>
+    <p>This policy may change as features are added (for example, when a new external service is used). For important changes, the revision date and the details will be shown on this page, and the App will let you know where needed.</p>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">14.</span>Contact</h2>
+    <p>For questions about the App or this policy, please contact us here.</p>
+    <p>Provider: Asima (アシマ)<br>
+    Email: <a href="mailto:rodeoking06@gmail.com">rodeoking06@gmail.com</a></p>
+  </section>
+
+  <section id="licenses">
+    <h2><span class="num">15.</span>Assets and libraries used</h2>
+    <ul>
+      <li>Cat meow classification model: YAMNet (Apache License 2.0)</li>
+      <li>Audio classification: MediaPipe Audio Classifier / TensorFlow Lite (Apache License 2.0)</li>
+      <li>UI font: Zen Maru Gothic (SIL Open Font License 1.1)</li>
+      <li>The App’s “Licenses” screen lists the licences for these and the other libraries used.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Nyankoe – Cat Meow Diary ／ Privacy Policy</p>
+  </footer>
+
+</div>
+</body>
+</html>
